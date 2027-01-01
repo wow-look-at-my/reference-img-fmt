@@ -30,7 +30,7 @@ Packages on Ubuntu: `zlib1g-dev libzstd-dev liblz4-dev` for the codec suite, and
 ## The binpazer dependency
 
 - C++ and the GPU harness take the binpazer C core from a checkout of `wow-look-at-my/bin-file-fmt`. The Makefiles clone its default branch into `deps/` when `BINPAZER` names no other checkout.
-- It is not a git submodule. This repository uses SHA-256 object names and bin-file-fmt uses SHA-1, and git cannot link the two.
+- It is not a git submodule.
 - Go takes `github.com/wow-look-at-my/bin-file-fmt/go` through go-toolchain, with the branch marker on the `require` line.
 - The core library must work with the binpazer core alone. `test_core` proves it: it links no codec library. Codec calls go through the `Codecs` hooks, and `binpazer_codecs()` is the function that names `binpazer_codec.c`.
 
